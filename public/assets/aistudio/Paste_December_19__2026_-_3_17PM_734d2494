@@ -1,0 +1,889 @@
+# C.A.S.E. — JHS PACK RAT
+# INFORME DE INVESTIGACIÓN EXTERNA PARA RECREACIÓN DEL PEDAL ORIGINAL
+
+**Objetivo:** proporcionar a Google AI Studio referencias históricas, electrónicas, funcionales y sonoras para alcanzar la máxima fidelidad posible al JHS PackRat físico.
+
+**Nombre de trabajo:** JHS PACK RAT  
+**Producto C.A.S.E. existente:** `D.I.Y. PorCo Cat`  
+**ID técnico que debe conservarse:** `fx:proco-rat`  
+**Alcance:** nueve modos del PackRat, controles, circuitos, comportamiento eléctrico y respuesta sonora.
+
+Este documento complementa la auditoría interna de C.A.S.E. No la reemplaza.
+
+---
+
+# 1. FUENTES PRINCIPALES ENCONTRADAS
+
+## 1.1 JHS Pedals — documentación oficial
+
+Fuente principal y de mayor importancia:
+
+https://jhspedals.info/products/packrat
+
+Información encontrada:
+
+- Historia de los RAT y de su evolución.
+- Descripción de los nueve modos.
+- Diferencias de circuitos entre versiones.
+- Diferencias entre controles Tone y Filter.
+- Explicación de los cambios de componentes.
+- Arquitectura interna del PackRat.
+- Investigación histórica realizada por Josh Scott.
+
+JHS declara haber estudiado más de 100 unidades RAT, entrevistado a antiguos empleados de ProCo, examinado prototipos, medido componentes y trazado circuitos.
+
+El PackRat utiliza una arquitectura de conmutación analógica que dirige 261 componentes mediante 40 interruptores individuales. La selección de modo modifica las conexiones eléctricas reales de los circuitos.
+
+**Consecuencia para C.A.S.E.:** las nueve voces no deben ser tratadas como nueve curvas de ecualización. Deben representar nueve configuraciones eléctricas diferentes, con sus respectivas aproximaciones DSP.
+
+## 1.2 Manual oficial del JHS PackRat
+
+PDF:
+
+https://cdn.rockboard.de/nos/data/erp/Artikell_PDF/Manual_PDF/JHS/EN/JHS_PACKRAT_Manual_EN.pdf
+
+El manual confirma:
+
+- Cuatro controles: Volume, Filter, Distortion y Mode.
+- Nueve versiones de circuitos RAT.
+- Filter cambia de orientación según el modo.
+- Distortion regula ganancia y cantidad de distorsión.
+- Volume controla el nivel general de salida.
+- La selección de modo cambia instantáneamente la configuración del circuito.
+- Alimentación original de 9 V DC, centro negativo.
+- Consumo máximo especificado: 100 mA.
+
+El manual también identifica expresamente las referencias comerciales y advierte sobre las marcas de terceros.
+
+## 1.3 JHS Show — historia del ProCo RAT
+
+Video:
+
+https://www.youtube.com/watch?v=QfwpClT_26E
+
+Título: *History of the ProCo RAT Pedal and Myths Debunked*.
+
+Es una fuente particularmente importante porque Josh Scott explica el proceso de investigación histórica que precedió al PackRat.
+
+El video incluye una cronología mucho más extensa que las nueve variantes del PackRat:
+
+- Bud Box.
+- Dual Bud Box.
+- Prototipos Scott Burnham.
+- Versiones Fringe Logo.
+- Versiones Tone Control.
+- Juggernaut.
+- Big Box V2.
+- White Face V3.
+- Black Face V3.
+- RAT2.
+- Turbo.
+- Vintage RAT.
+- BRAT y Roadkill.
+- Deucetone.
+- You Dirty RAT.
+- Solo.
+- FATRAT.
+- Lil' RAT.
+
+No todos estos modelos corresponden a modos del PackRat. La cronología sirve para comprender qué variantes son históricas y cuáles fueron seleccionadas específicamente para el producto JHS.
+
+## 1.4 Sweetwater — demostración de los nueve modos
+
+https://www.sweetwater.com/insync/jhs-packrat-9-way-analog-distortion-pedal-demo/
+
+La publicación contiene una demostración con capítulos identificados:
+
+- 0:55 — historia.
+- 1:39 — funcionamiento.
+- 2:35 — comparación de los modos.
+- 2:56 — OG.
+- 3:50 — White Face.
+- 4:30 — transición entre los dos.
+- 4:47 — Turbo.
+- 5:32 — BRAT.
+- 6:12 — Dirty.
+- 7:01 — LA.
+- 7:47 — Landgraff.
+- 8:35 — Caroline.
+- 9:09 — JHS.
+- 10:26 — todos los modos con los mismos ajustes.
+
+Es una referencia útil para identificar diferencias perceptibles sin depender exclusivamente de descripciones escritas.
+
+Video original relacionado:
+
+https://www.youtube.com/watch?v=PO1roFRpByY
+
+Título: *9 Modes of the JHS PackRat | No Talking*.
+
+Este material permite escuchar las nueve posiciones sin interrupciones explicativas.
+
+## 1.5 Bonedo — prueba independiente con muestras de audio
+
+https://www.bonedo.de/artikel/jhs-packrat-test/
+
+Prueba publicada el 16 de octubre de 2022.
+
+Es una de las fuentes externas más útiles porque proporciona:
+
+- Fotografías del pedal.
+- Descripción técnica.
+- Identificación de los nueve modos.
+- Observaciones sobre la respuesta de cada modo.
+- Ajustes de controles utilizados en las muestras.
+- Comparaciones con los mismos ajustes.
+- Descripción de diferencias de volumen y frecuencia.
+
+También informa que la selección de modos utiliza 261 componentes y 40 interruptores.
+
+**Esta fuente es especialmente importante para comprobar la orientación del control Filter en las distintas posiciones.**
+
+## 1.6 ElectroSmash — análisis electrónico del ProCo RAT
+
+https://electrosmash.mas-effects.com/proco-rat
+
+Análisis técnico del circuito clásico.
+
+Contiene:
+
+- Esquema electrónico.
+- Lista de componentes.
+- Etapa de alimentación.
+- Amplificador de distorsión.
+- LM308.
+- Redes de ganancia.
+- Capacitores de compensación.
+- Clipping simétrico.
+- Filtro.
+- Buffer de salida.
+- Respuesta frecuencial.
+
+Es una referencia secundaria para reconstruir la base del circuito OG.
+
+No debe utilizarse como si representara automáticamente las nueve variantes.
+
+## 1.7 Esquemas adicionales
+
+https://www.dirk-hendrik.com/proco_rat.pdf
+
+Esquema del RAT revisado mediante ingeniería inversa.
+
+https://generalguitargadgets.com/pdf/ggg_rat_sc.pdf
+
+Esquema y componentes del circuito clásico.
+
+Ambos pueden servir como referencias complementarias para contrastar el circuito base.
+
+IMPORTANTE: los esquemas de terceros no sustituyen los circuitos concretos examinados por JHS. Los valores pueden variar entre revisiones.
+
+---
+
+# 2. ARQUITECTURA REAL DEL PACKRAT
+
+El PackRat no contiene nueve efectos digitales.
+
+Su sistema original es una matriz de conmutación que selecciona diferentes configuraciones de componentes analógicos.
+
+JHS informa:
+
+- 261 componentes involucrados.
+- 40 interruptores analógicos.
+- Nueve configuraciones.
+- Reconfiguración de resistencias, capacitores, diodos y amplificadores operacionales.
+
+La diferencia fundamental con nuestra implementación es que C.A.S.E. trabaja mediante DSP.
+
+Para aproximarse al funcionamiento del PackRat, la arquitectura DSP debe reproducir:
+
+1. Cambios de topología.
+2. Cambios de componentes equivalentes.
+3. Cambios de clipping.
+4. Cambios de respuesta del amplificador operacional.
+5. Cambios de filtros.
+6. Cambios de ganancia.
+7. Cambios de headroom.
+8. Cambios de comportamiento dinámico.
+9. Cambios de taper y orientación de controles.
+
+No se debe intentar reproducir los 261 componentes como 261 parámetros independientes sin justificación.
+
+La meta es reconstruir las nueve configuraciones funcionales con modelos matemáticos coherentes.
+
+---
+
+# 3. CIRCUITO RAT ORIGINAL: FUNDAMENTO ELECTRÓNICO
+
+## 3.1 Topología general
+
+El RAT clásico puede dividirse en cuatro bloques:
+
+1. Alimentación y polarización.
+2. Amplificador de ganancia y clipping.
+3. Filtro de tono.
+4. Buffer y control de salida.
+
+El circuito de referencia emplea:
+
+- LM308.
+- Transistor JFET 2N5458 en la etapa de salida.
+- Diodos de silicio 1N914.
+- Red de ganancia variable.
+- Capacitores de compensación y filtrado.
+- Alimentación de 9 V.
+- Polarización interna aproximadamente a mitad de alimentación.
+
+La etapa de amplificación y clipping es central para la identidad del RAT.
+
+No es suficiente aplicar saturación genérica a una señal y luego ecualizarla.
+
+## 3.2 LM308
+
+El LM308 es un amplificador operacional históricamente asociado al circuito RAT original.
+
+El análisis de ElectroSmash documenta:
+
+- Uso del LM308 en la etapa principal.
+- Capacitor de compensación de 30 pF.
+- Comportamiento de ancho de banda y slew rate dependiente de la compensación.
+- Ganancia variable.
+- Interacción entre amplificación, clipping y respuesta de frecuencia.
+
+El comportamiento del circuito depende de cómo el amplificador opera bajo una carga y realimentación determinadas.
+
+Para C.A.S.E.:
+
+- Modelar el ancho de banda.
+- Modelar la limitación de velocidad de respuesta.
+- Reproducir la saturación de la etapa.
+- Respetar la respuesta transitoria.
+- No sustituir el LM308 por un simple waveshaper simétrico.
+
+La simulación debe conservar la dependencia entre la señal de entrada, la ganancia y la etapa de clipping.
+
+## 3.3 Clipping de silicio
+
+El RAT tradicional utiliza dos diodos de silicio en configuración simétrica.
+
+La conducción de los diodos limita los picos de señal cuando se supera su tensión directa.
+
+Esto produce:
+
+- Compresión.
+- Distorsión armónica.
+- Redondeo y recorte de la forma de onda.
+- Aumento de densidad.
+- Diferencias entre niveles de entrada.
+
+El comportamiento no debe modelarse únicamente con un threshold fijo independiente de la etapa anterior.
+
+## 3.4 Red de ganancia
+
+El control Distortion actúa sobre la ganancia de la etapa de amplificación.
+
+Su efecto cambia según:
+
+- Nivel de entrada.
+- Frecuencia.
+- Estado de clipping.
+- Respuesta del op-amp.
+- Red de realimentación.
+
+La interacción de estos elementos produce el rango que va de overdrive a distorsión y fuzz.
+
+## 3.5 Filtro RAT
+
+El filtro original tiene una respuesta de paso bajo.
+
+Su comportamiento debe modelarse como parte de la red del circuito, no como un ecualizador gráfico independiente.
+
+La frecuencia de transición y la respuesta dependen de los componentes y del recorrido del control.
+
+La orientación puede variar según el circuito.
+
+## 3.6 Buffer de salida
+
+El RAT clásico utiliza una etapa de salida con transistor JFET.
+
+Su impedancia y respuesta forman parte de la interacción del circuito con la etapa siguiente.
+
+En C.A.S.E. no debe confundirse el buffer interno con una instancia externa de efecto o un procesador adicional.
+
+---
+
+# 4. LOS NUEVE MODOS DEL PACKRAT
+
+## MODO 1 — OG V1 (1979–1983)
+
+<text>Referencia: RAT Big Box V1 Fringe Logo.</text>
+
+Características documentadas:
+
+- Circuito original de producción.
+- Clipping simétrico con silicio.
+- Amplificador de referencia LM308.
+- Control Tone ascendente en brillo al girar en sentido horario.
+- Base de sonido clásica del RAT.
+
+JHS indica que el circuito V1 y el V2 Big Box son prácticamente idénticos.
+
+Diferencia importante:
+
+El control Tone de V1 aumenta los agudos al girar hacia la derecha; el Filter de V2 reduce los agudos al girar hacia la derecha.
+
+No son dos topologías completamente diferentes.
+
+Para C.A.S.E.:
+
+- Conservar el circuito base original.
+- Modelar correctamente la curva del Tone.
+- Reproducir la respuesta del LM308.
+- Reproducir el clipping simétrico de silicio.
+- No introducir un carácter adicional no documentado.
+
+## MODO 2 — WHITE FACE V3 (1984–1986)
+
+Referencia: primer RAT Small Box con logotipo blanco.
+
+JHS aclara que el White Face V3 es eléctricamente el mismo circuito que:
+
+- Big Box V2.
+- Black Face 1986.
+- RAT2 de 1989.
+
+La diferencia histórica del White Face es principalmente estética.
+
+Sin embargo, JHS lo incluye como modo separado porque cambia la orientación y taper del Filter.
+
+Para C.A.S.E.:
+
+- No inventar otra topología.
+- Compartir el circuito eléctrico base con OG.
+- Reproducir el taper inverso.
+- Comprobar la equivalencia sonora entre ambos al ajustar sus controles para compensar la orientación.
+- Mantener las diferencias de experiencia de uso.
+
+## MODO 3 — TURBO V5 (1989)
+
+Características:
+
+- Primera variante RAT con LEDs en el clipping.
+- Mayor tensión directa que los diodos de silicio tradicionales.
+- Clipping menos inmediato.
+- Mayor sensibilidad al ataque.
+- Mayor margen antes del clipping.
+- Mejor respuesta de overdrive con Distortion reducido.
+
+El Turbo debe conservar la diferencia entre una conducción LED y una conducción de silicio.
+
+No utilizar simplemente más ganancia.
+
+Debe permitir que señales suaves permanezcan relativamente limpias mientras los ataques fuertes producen más distorsión.
+
+## MODO 4 — BRAT V6 (1997)
+
+Características documentadas por JHS:
+
+- Buffer de entrada.
+- Soft clipping dentro del op-amp.
+- Hard clipping tradicional adicional.
+- Cambios de valores de capacitores.
+- Respuesta de Filter con orientación opuesta.
+
+JHS identifica BRAT y Roadkill como circuitos idénticos con diferencias estéticas.
+
+Para C.A.S.E.:
+
+- Incorporar la interacción entre clipping suave y duro.
+- No representar ambos como una única curva de saturación.
+- Modelar el buffer de entrada.
+- Modelar los cambios de respuesta de frecuencia.
+- Respetar el comportamiento del Filter.
+
+## MODO 5 — DIRTY V7 (2004)
+
+Referencia: You Dirty RAT.
+
+Origen:
+
+El circuito Dirty RAT aparece primero en la familia Deucetone, y posteriormente se comercializa como pedal independiente You Dirty RAT.
+
+Características:
+
+- Clipping simétrico.
+- Diodos de germanio.
+- Menor tensión de conducción que LEDs.
+- Mayor saturación.
+- Recorte de forma de onda pronunciado.
+- Modificaciones en capacitores.
+- Diferente respuesta de distorsión.
+
+El Dirty debe diferenciarse de OG por la interacción de clipping y filtros, no solamente por cambiar el threshold.
+
+## MODO 6 — LA METAL (1986)
+
+Referencia: Ibanez 10 Series LA Metal.
+
+Es uno de los modos más importantes porque abandona una característica central del RAT tradicional.
+
+Características documentadas:
+
+- Buffer de entrada.
+- Cambios de capacitores.
+- Sin diodos de clipping convencionales en la etapa principal.
+- Distorsión por sobrecarga del amplificador operacional.
+- Clipping de los rieles del op-amp.
+
+La ausencia de diodos no significa ausencia de clipping.
+
+La etapa activa entra en saturación cuando la señal supera el margen disponible del amplificador.
+
+Para C.A.S.E.:
+
+- Modelar el clipping de rieles.
+- Modelar el comportamiento del op-amp.
+- No usar el mismo sistema de clipping de OG.
+- No reemplazarlo por una distorsión genérica con más gain.
+
+## MODO 7 — LANDGRAFF MO'D (1999–2000)
+
+Referencia: John Landgraff MO'D Distortion.
+
+JHS lo describe como un primo lejano del RAT, no como una revisión oficial ProCo.
+
+Características:
+
+- Pedal boutique.
+- Construcción original punto a punto.
+- Circuito derivado.
+- Identidad sonora propia.
+- Diferente relación entre volumen, distorsión y respuesta de frecuencia.
+
+IMPORTANTE:
+
+No se encontró documentación pública suficientemente completa que permita afirmar todos los valores internos y la topología exacta del ejemplar utilizado por JHS.
+
+AI Studio debe investigar esquemas, fotografías internas y documentación verificable antes de atribuir valores específicos.
+
+No inventar un circuito exacto.
+
+## MODO 8 — CAROLINE WAVE CANNON V1 (2010)
+
+Referencia: Caroline Guitar Company Wave Cannon V1.
+
+JHS confirma que Philippe Herndon adaptó su Wave Cannon V1 específicamente para el PackRat.
+
+Es una modificación boutique derivada de la familia RAT.
+
+La colaboración con el diseñador original es una fuente importante de autenticidad histórica.
+
+Para C.A.S.E.:
+
+- Investigar el Wave Cannon V1.
+- Diferenciar V1 de revisiones posteriores.
+- Investigar las modificaciones específicas incorporadas a PackRat.
+- No asumir que la versión PackRat es idéntica a un Wave Cannon comercial.
+- No inventar la red de clipping ni los valores de componentes.
+
+## MODO 9 — JHS MODE
+
+Referencia: modificación JHS realizada sobre un RAT Small Box.
+
+Historia según Josh Scott:
+
+- Adquirió un Small Box RAT usado en 2003.
+- Lo modificó a partir de 2007.
+- Las modificaciones dieron origen a JHS All American.
+- JHS realizó su modificación PackRat en miles de RAT entre 2008 y 2018.
+
+JHS describe el modo como más fuerte, grande y versátil.
+
+Para C.A.S.E.:
+
+- No limitarlo a aumentar el volumen.
+- Investigar las modificaciones documentadas.
+- Identificar cambios de capacitores, ganancia, respuesta y clipping.
+- Separar los elementos documentados de los que no tienen información pública.
+
+---
+
+# 5. CONTROL FILTER: HALLAZGO IMPORTANTE
+
+Esta es una de las áreas que debe recibir mayor atención en la implementación.
+
+El manual oficial afirma que algunos modos aumentan el brillo al girar en sentido horario y otros lo reducen.
+
+La prueba de Bonedo ofrece una observación más específica:
+
+- OG: máxima posición horaria = más agudos.
+- BRAT: máxima posición horaria = más agudos.
+- Landgraff: máxima posición horaria = más agudos.
+- Caroline: máxima posición horaria = más agudos.
+- Otros modos: respuesta inversa.
+
+Por lo tanto, el criterio de C.A.S.E. de utilizar una sola orientación inversa para todos los modos 1–8 podría ser incorrecto.
+
+### Tabla de orientación observada
+
+| Posición PackRat | Modo | Orientación más brillante según Bonedo |
+|---|---|---|
+| 1 | OG | Horaria |
+| 2 | White Face | Antihoraria |
+| 3 | Turbo | Antihoraria |
+| 4 | BRAT | Horaria |
+| 5 | Dirty | Antihoraria |
+| 6 | LA | Antihoraria |
+| 7 | Landgraff | Horaria |
+| 8 | Caroline | Horaria |
+| 9 | JHS | Antihoraria |
+
+La orientación se refiere a qué extremo del recorrido produce más agudos, no a que la curva sea lineal.
+
+**IMPORTANTE:** esta tabla debe contrastarse con el comportamiento de las unidades originales y con el PackRat físico. Bonedo es una prueba independiente, no una especificación eléctrica oficial de JHS.
+
+La investigación de JHS confirma explícitamente OG, White Face y BRAT, pero no publica en su página una tabla completa de orientación para los nueve modos.
+
+### Requisito de DSP
+
+No utilizar únicamente:
+
+`filter = 1 - normalizedValue`
+
+para todos los modos inversos.
+
+Cada modo debe disponer de su curva de control apropiada, con su taper y recorrido.
+
+---
+
+# 6. COMPORTAMIENTO SONORO DE LOS NUEVE MODOS
+
+La prueba de Bonedo aporta observaciones útiles:
+
+### OG
+- Cercano al RAT convencional.
+- Sonido algo más oscuro que algunas variantes.
+- Overdrive agradable con Distortion reducido.
+- Más cuerpo al modificar Filter.
+
+### White Face
+- Respuesta más agresiva en agudos.
+- Filter inverso.
+- Mayor sensación de apertura en determinadas posiciones.
+
+### Turbo
+- Más brillo y salida.
+- Mayor margen dinámico.
+- Respuesta más intensa con Distortion alto.
+
+### BRAT
+- Menor salida.
+- Medios algo más hundidos.
+- Puede producir una textura más Lo-Fi.
+- Adecuado también para fuzz suave.
+
+### Dirty
+- Mucha saturación.
+- Sustain.
+- Recorte de forma de onda intenso.
+- Respuesta fuzz más marcada.
+
+### LA Metal
+- Mayor salida.
+- Medios pronunciados.
+- Sonido grueso.
+- Distorsión agresiva.
+
+### Landgraff
+- Mayor presencia de volumen.
+- Medios más equilibrados que el RAT tradicional.
+- Distorsión brillante.
+
+### Caroline
+- Respuesta más equilibrada.
+- Menos saturación que algunos de los otros modos.
+- Textura suave al aumentar Distortion.
+
+### JHS
+- Más salida que OG.
+- Mayor presencia de medios-agudos.
+- Rango de tonos amplio.
+
+Estas observaciones son percepciones de una prueba concreta y no mediciones universales. Deben emplearse como referencias auditivas, no como valores DSP obligatorios.
+
+---
+
+# 7. AJUSTES DE CONTROL PUBLICADOS POR BONEDO
+
+Bonedo ofrece los siguientes ajustes para sus muestras:
+
+| Modo | Volume | Distortion | Filter |
+|---|---:|---:|---:|
+| OG | 14:00 | 12:00 | 13:00 |
+| White Face | 14:00 | 10:00 | 10:00 |
+| Turbo | 12:00 | 14:00 | 11:00 |
+| BRAT | 15:00 | 14:00 | 14:00 |
+| Dirty | 15:00 | Máximo | 14:00 |
+| LA | 15:00 | 9:00 | 15:00 |
+| Landgraff | 15:00 | 11:00 | 10:00 |
+| Caroline | 14:00 | 12:00 | Máximo |
+| JHS | 11:00 | 11:00 | 11:00 |
+
+Estos valores son útiles para reconstruir comparaciones reproducibles.
+
+No significan que los nueve modos deban tener la misma salida ni que estos ajustes sean los valores óptimos de cada circuito.
+
+---
+
+# 8. DIFERENCIAS DE VOLUMEN: NO NORMALIZAR AUTOMÁTICAMENTE
+
+Bonedo observa diferencias importantes de nivel:
+
+- BRAT es considerablemente más silencioso que OG.
+- Turbo, LA, Landgraff, Caroline y JHS tienen salidas mayores que OG en sus comparaciones.
+- Volume permite compensar esas diferencias, pero no las elimina del comportamiento propio del circuito.
+
+Por tanto:
+
+1. Conservar las diferencias reales de ganancia entre modos.
+2. No aplicar normalización automática.
+3. No compensar automáticamente el volumen al cambiar de modo.
+4. Mantener Volume como control de salida.
+5. Separar pruebas con nivel original de pruebas niveladas para comparar tonalidad.
+
+Esto es esencial para la fidelidad.
+
+---
+
+# 9. PROTOCOLO DE RECONSTRUCCIÓN DSP
+
+Para obtener una aproximación de calidad, cada modo debe modelarse como una configuración de circuito independiente dentro del mismo procesador.
+
+## 9.1 Etapa de entrada
+
+Modelar:
+
+- Impedancia de entrada.
+- Capacitor de acoplamiento.
+- Buffer cuando corresponda.
+- Carga sobre la fuente.
+- Respuesta de graves.
+
+## 9.2 Etapa de amplificación
+
+Modelar:
+
+- Ganancia.
+- Realimentación.
+- Ancho de banda.
+- Slew rate.
+- Limitaciones del op-amp.
+- Saturación de alimentación.
+- Comportamiento con señales grandes.
+
+## 9.3 Clipping
+
+Implementar según el modo:
+
+- Silicio simétrico.
+- LED.
+- Clipping suave más duro.
+- Germanio.
+- Clipping por rieles de op-amp.
+- Topologías específicas de derivados.
+
+No representar todos los modos con fastTanh y diferentes thresholds.
+
+## 9.4 Redes de frecuencia
+
+Modelar:
+
+- Capacitores de entrada.
+- Capacitores de realimentación.
+- Redes de filtrado.
+- Filter/Tone.
+- Diferencias de respuesta en graves, medios y agudos.
+
+## 9.5 Etapa de salida
+
+Modelar:
+
+- Buffer.
+- Nivel de salida.
+- Impedancia de salida.
+- Saturación si corresponde.
+- Interacción con la carga posterior.
+
+## 9.6 No linealidad y oversampling
+
+Investigar la necesidad de oversampling según:
+
+- Distorsión armónica.
+- Clipping.
+- Alias audible.
+- Respuesta transitoria.
+- CPU.
+
+No asumir que más oversampling siempre produce mayor fidelidad perceptiva.
+
+---
+
+# 10. PROTOCOLO DE VALIDACIÓN SONORA
+
+Para comparar C.A.S.E. con el PackRat físico:
+
+### Señal de prueba
+
+Usar señales DI idénticas.
+
+### Comparación A — misma posición de controles
+
+Comparar los dos dispositivos con las mismas posiciones de:
+
+- Volume.
+- Distortion.
+- Filter.
+- Mode.
+
+No compensar el nivel de salida.
+
+Objetivo: estudiar el comportamiento completo.
+
+### Comparación B — nivelada
+
+Igualar únicamente el nivel de salida para analizar diferencias tonales.
+
+Objetivo: evitar confundir diferencias de volumen con diferencias espectrales.
+
+### Comparación C — dinámica
+
+Utilizar:
+
+- Señales suaves.
+- Ataques fuertes.
+- Notas sostenidas.
+- Acordes.
+- Palm muting.
+- Señales con alto contenido de agudos.
+
+Objetivo: comparar sensibilidad al ataque, compresión y sustain.
+
+### Mediciones
+
+Registrar:
+
+- Ganancia.
+- Respuesta frecuencial.
+- THD.
+- H2, H3 y armónicos superiores.
+- Crest factor.
+- Envolvente.
+- Compresión.
+- Nivel de clipping.
+- Headroom.
+- Respuesta transitoria.
+- Diferencia de salida entre modos.
+
+No usar una única medición para declarar fidelidad.
+
+---
+
+# 11. ASPECTOS DEL HARDWARE ORIGINAL QUE DEBEN RESPETARSE
+
+El PackRat físico incluye:
+
+- Entrada mono.
+- Salida mono.
+- Alimentación 9 V DC centro negativo.
+- Consumo máximo 100 mA.
+- True bypass.
+- Selector rotatorio de nueve posiciones.
+- Volume.
+- Distortion.
+- Filter.
+
+C.A.S.E. no necesita reproducir físicamente el consumo ni la conmutación analógica de 40 interruptores.
+
+Sí debe reproducir el comportamiento de audio de cada configuración.
+
+La arquitectura de C.A.S.E. debe seguir utilizando su infraestructura compartida, instancias independientes, persistencia y routing existentes.
+
+El control Wet/Dry adicional de C.A.S.E. no forma parte de los cuatro controles originales. Si se mantiene, debe estar claramente separado de la referencia física y no alterar el modo de emulación pura.
+
+---
+
+# 12. REFERENCIAS DE AUDIO DISPONIBLES
+
+1. JHS PackRat Demo — Sweetwater:
+https://www.sweetwater.com/insync/jhs-packrat-9-way-analog-distortion-pedal-demo/
+
+2. JHS PackRat No Talking:
+https://www.youtube.com/watch?v=PO1roFRpByY
+
+3. JHS Show — historia RAT:
+https://www.youtube.com/watch?v=QfwpClT_26E
+
+4. Bonedo — prueba con muestras y ajustes:
+https://www.bonedo.de/artikel/jhs-packrat-test/
+
+Las grabaciones son útiles para comparación perceptiva, pero no constituyen una captura DI directa del circuito.
+
+No extraer de ellas mediciones de laboratorio inexistentes.
+
+---
+
+# 13. ASPECTOS NO DOCUMENTADOS SUFICIENTEMENTE
+
+La investigación pública no proporciona todos los valores necesarios para reconstruir cada una de las nueve configuraciones componente por componente.
+
+Especialmente:
+
+- Esquema completo del Landgraff MO'D utilizado como referencia.
+- Valores exactos del Wave Cannon V1 adaptado por JHS.
+- Esquema completo de JHS Mode.
+- Valores completos de todas las redes de compensación.
+- Curvas medidas de todos los controles.
+- Mediciones eléctricas independientes de los nueve circuitos bajo idénticas condiciones.
+- Capturas DI de laboratorio del PackRat con todos los modos y controles.
+
+No inventar estos datos.
+
+Utilizar aproximaciones DSP documentadas donde la información no exista.
+
+---
+
+# 14. CONCLUSIONES Y PRIORIDADES PARA AI STUDIO
+
+Orden de prioridad recomendado:
+
+1. Verificar las curvas y orientaciones Filter de los nueve modos.
+2. Corregir las topologías de clipping.
+3. Revisar la simulación de LM308 y la respuesta de amplificación.
+4. Verificar la etapa de entrada y los buffers.
+5. Revisar las redes RC de cada modo.
+6. Reproducir las diferencias reales de ganancia y volumen.
+7. Revisar la dinámica y la compresión.
+8. Mejorar Landgraff, Caroline y JHS utilizando la documentación disponible.
+9. Comparar los resultados con las muestras publicadas.
+10. Validar transiciones, persistencia y paridad RT/offline.
+
+La fidelidad debe evaluarse por modo, no por la diferenciación entre modos.
+
+## CRITERIO FINAL
+
+JHS PACK RAT de C.A.S.E. debe ser una recreación DSP fundamentada en los nueve circuitos seleccionados por JHS.
+
+No debe ser una colección de nueve presets genéricos.
+
+No debe modificar la identidad original del producto C.A.S.E. ni su disponibilidad universal.
+
+Debe conservar:
+
+- Un solo efecto.
+- Un solo ID técnico.
+- Una implementación DSP compartida.
+- Nueve configuraciones seleccionables.
+- Instancias independientes.
+- Persistencia.
+- Compatibilidad con el motor de audio y routing de C.A.S.E.
+
+La fidelidad física absoluta no puede afirmarse sin disponer de mediciones directas del hardware. Toda aproximación debe quedar identificada honestamente.
